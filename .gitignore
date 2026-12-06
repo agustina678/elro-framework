@@ -1,0 +1,36 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# Environments and editor state
+.env
+.env.*
+.vscode/
+.idea/
+
+# Never publish local data, model output, or generated forcing
+data/raw/
+data/private/
+data/external/
+outputs/
+site/
+analysis/*/data/
+analysis/*/output/
+*.nc
+*.mat
+*.h5
+*.hdf5
+*.tif
+*.tiff
+*.avi
+
+# Credentials and machine-specific paths
+*.pem
+*.key
+credentials*.json
+secrets*.yml
+secrets*.yaml
+

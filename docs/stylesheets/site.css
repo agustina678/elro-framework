@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
+
+:root { --md-text-font: "Geist"; --md-primary-fg-color: #102d40; --md-accent-fg-color: #507c98; }
+body, input { font-family: "Geist", Arial, sans-serif; }
+.md-typeset h1, .md-typeset h2 { font-family: "Newsreader", Georgia, serif; }
+.md-header__button.md-logo img { height: 1.65rem; width: 1.65rem; }
+.md-typeset .elro-hero h1 { color: #f4f3ec; font-size: clamp(2.25rem, 5vw, 4.75rem); margin: 1.5rem 0; }
+.md-typeset .elro-section h2 { color: #223d46; font-size: clamp(1.9rem, 4vw, 3.25rem); }
+.md-typeset .elro-card img { max-width: 100%; }
+.md-typeset .elro-card strong { color: inherit; }
+.md-typeset .elro-demo h2 { font-family: "Newsreader", Georgia, serif; }
+.md-typeset .elro-demo input[type=range] { cursor: pointer; }
+.md-typeset .elro-demo output { font-weight: 600; }

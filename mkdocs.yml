@@ -1,0 +1,25 @@
+site_name: ELRO — Economy–Land–River–Ocean
+site_description: Source-to-sea nutrient attribution framework
+theme:
+  name: material
+  logo: assets/elro/elro-symbol.svg
+  font: false
+nav:
+  - Overview: index.md
+  - Framework: framework.md
+  - Tutorial: tutorial.md
+  - PRB Case Study: case_study.md
+  - Source Data: source_data.md
+markdown_extensions:
+  - tables
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.snippets:
+      base_path: docs
+extra_css:
+  - stylesheets/elro-visuals.css
+  - stylesheets/site.css
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/elro-visuals.js

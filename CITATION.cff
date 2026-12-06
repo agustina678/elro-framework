@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this framework, please cite the associated manuscript when available."
+title: "ELRO: Economy–Land–River–Ocean nutrient attribution framework"
+type: software
+authors:
+  - name: "ELRO contributors"
+license: MIT
+version: 0.1.0

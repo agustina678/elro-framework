@@ -1,0 +1,7 @@
+node,group,e
+Upstream|Agriculture,Upstream,0.3
+Upstream|Industry,Upstream,0.05
+Midstream|Agriculture,Midstream,0.3
+Midstream|Industry,Midstream,0.05
+Delta|Agriculture,Delta,0.3
+Delta|Industry,Delta,0.05

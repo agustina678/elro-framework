@@ -1,0 +1,16 @@
+analysis:
+  year: 2018
+  time_resolution: monthly
+  removal_fraction: 0.999
+  ecological_metrics:
+    eutrophication:
+      variable: chlorophyll_a
+      threshold: 10.0
+      unit: ug L-1
+    hypoxia:
+      variable: dissolved_oxygen
+      threshold: 3.0
+      unit: mg L-1
+attribution_boundary:
+  include_economically_assignable_sources: true
+  retain_unattributed_baseline_component: true

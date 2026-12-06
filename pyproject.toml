@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elro"
+version = "0.1.0"
+description = "Five-operator source-to-sea nutrient attribution framework (economy-land-river-ocean-attribution)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy", "pandas"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+docs = ["mkdocs", "mkdocs-material"]
+
+[tool.setuptools]
+packages = ["elro"]
