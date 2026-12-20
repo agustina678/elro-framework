@@ -1,0 +1,400 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Source-to-sea nutrient attribution framework">
+      
+      
+      
+      
+        <link rel="prev" href="../framework/">
+      
+      
+        <link rel="next" href="../case_study/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.39">
+    
+    
+      
+        <title>Tutorial - ELRO — Economy–Land–River–Ocean</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.8c3ca2c6.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/elro-visuals.css">
+    
+      <link rel="stylesheet" href="../stylesheets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#synthetic-tutorial" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ELRO — Economy–Land–River–Ocean" class="md-header__button md-logo" aria-label="ELRO — Economy–Land–River–Ocean" data-md-component="logo">
+      
+  <img src="../assets/elro/elro-symbol.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ELRO — Economy–Land–River–Ocean
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tutorial
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ELRO — Economy–Land–River–Ocean" class="md-nav__button md-logo" aria-label="ELRO — Economy–Land–River–Ocean" data-md-component="logo">
+      
+  <img src="../assets/elro/elro-symbol.svg" alt="logo">
+
+    </a>
+    ELRO — Economy–Land–River–Ocean
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../framework/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Framework
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Tutorial
+  </span>
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case_study/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PRB Case Study
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source_data/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Source Data
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="synthetic-tutorial">Synthetic tutorial</h1>
+<section class="elro-demo" data-elro-demo><div class="elro-kicker">ELRO / INTERACTIVE TUTORIAL</div><h2>Follow the nutrient pathway</h2><p>Explore how nutrient loading, transmission and flow partitioning determine river outlet delivery.</p>
+<label>Initial nutrient load <output data-elro="load-label">100 kg</output></label><input aria-label="Initial nutrient load in kg" data-elro="load" type="range" min="0" max="200" step="5" value="100">
+<label>Transmission coefficient <output data-elro="sigma-label">0.80</output></label><input aria-label="Transmission coefficient" data-elro="sigma" type="range" min="0" max="1" step="0.05" value="0.8">
+<label>Flow partition to Outlet 1 <output data-elro="split-label">60%</output></label><input aria-label="Flow partition to Outlet 1" data-elro="split" type="range" min="0" max="1" step="0.05" value="0.6">
+<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Synthetic nutrient pathway"><rect x="100" y="8" width="120" height="40" rx="4" fill="#91A581"/><text x="160" y="25" text-anchor="middle" font-size="11" fill="#fff">Terrestrial input</text><text x="160" y="39" text-anchor="middle" font-size="12" fill="#fff" data-elro="input-text">100 kg</text><path data-elro="in-line" d="M160 48 V91" stroke="#789DB1" stroke-width="4.86" fill="none"/><circle cx="160" cy="103" r="15" fill="#507C98"/><text x="160" y="107" font-size="11" fill="#fff" text-anchor="middle">σ</text><path d="M175 103 H240" stroke="#A3A5A6" stroke-width="1.3" stroke-dasharray="4 3"/><text x="246" y="100" font-size="10" fill="currentColor">Retained</text><text x="246" y="113" font-size="10" fill="currentColor" data-elro="retained-text">20.0 kg</text><path data-elro="line1" d="M160 118 V144 Q160 152 140 158 L75 182" stroke="#789DB1" stroke-width="3.82" fill="none"/><path data-elro="line2" d="M160 118 V144 Q160 152 180 158 L245 182" stroke="#789DB1" stroke-width="2.88" fill="none"/><text x="88" y="155" font-size="10" fill="currentColor" data-elro="fraction1">60%</text><text x="220" y="155" font-size="10" fill="currentColor" data-elro="fraction2">40%</text><rect x="25" y="182" width="100" height="40" rx="4" fill="#507C98"/><text x="75" y="198" font-size="11" fill="#fff" text-anchor="middle">Outlet 1</text><text x="75" y="213" font-size="13" font-weight="600" fill="#fff" text-anchor="middle" data-elro="outlet1">48.0 kg</text><rect x="195" y="182" width="100" height="40" rx="4" fill="#507C98"/><text x="245" y="198" font-size="11" fill="#fff" text-anchor="middle">Outlet 2</text><text x="245" y="213" font-size="13" font-weight="600" fill="#fff" text-anchor="middle" data-elro="outlet2">32.0 kg</text></svg><div class="elro-demo-results"><div>Total outlet delivery<strong data-elro="delivery">80.0 kg</strong></div><div>Riverine retention<strong data-elro="retention">20.0 kg</strong></div></div><p class="elro-note">Synthetic single-node mass-balance example · Not empirical PRB simulation results.</p><noscript>Static default example; enable JavaScript to adjust inputs.</noscript></section>
+
+<p>Open <code>tutorial/elro_tutorial.ipynb</code> from the repository after creating the environment:</p>
+<pre><code class="language-bash">conda env create -f environment.yml
+conda activate elro
+jupyter lab tutorial/elro_tutorial.ipynb
+</code></pre>
+<p>The inputs in <code>tutorial/data/</code> and the coastal response are synthetic. They demonstrate interfaces and do not reproduce PRB model results. Run <code>python tutorial/make_demo_data.py</code> only when regeneration is desired.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.525ec568.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../javascripts/elro-visuals.js"></script>
+      
+    
+  </body>
+</html>
