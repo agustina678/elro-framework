@@ -6,7 +6,7 @@ ELRO enables coastal impacts to be traced continuously back to production source
 
 Start with a coastal receptor and define the catchments that supply it. The economic boundary can extend beyond those catchments to include distant consumers. Select the regional accounts, release inventory, watershed model and coastal model for the study area. Preserve source identities, units and nutrient mass across the interfaces, and evaluate the models against regional observations.
 
-The Pearl River Basin and its adjacent coastal ocean provide the demonstration below. The regional settings and numerical results apply to that system in 2018.
+The 2018 application to the Pearl River Basin and its adjacent coastal waters illustrates how these four modules work together.
 
 ELRO follows nutrient releases through a river network to the coast. The **nutrient chain** retains the producing city and sector. The **supply chain** assigns the same releases to final demand while preserving the physical routing origin. Outlet totals agree in both accounts.
 
@@ -57,7 +57,7 @@ With species and month implicit, f gives release per million CNY and F is its di
 
 **River transport.** Route each nutrient form through the regional channel network. Tributary convergence, retention and flow partitioning determine how much reaches each estuarine outlet.
 
-SWAT+ (Revision 62.0.0) resolves land export and channel processes. Excluding three station units from 694 landscape unit–channel units leaves 691 routing nodes. For each species and month, inflow and outflow give a transmission fraction bounded by zero and one. Transmission is set to zero when inflow is non-positive. Matrix rows represent receptors i and columns represent sources j. E contains spatially assigned releases.
+SWAT+ (Revision 62.0.0) resolves land export and channel processes across 691 routing nodes. For each nutrient species and month, the ratio of outflow to inflow determines the transmission fraction, bounded between zero and one. Transmission is zero for non-positive inflow. Matrix rows represent receptors i and columns represent sources j. E contains spatially assigned releases.
 
 $$
 \sigma_k=\frac{L_k^{out}}{L_k^{in}}\tag{7}
@@ -133,6 +133,6 @@ $$
 \omega_{o,h}^{k}=\frac{\max(0,R_{o,h}^{k,net})}{\sum_{o'}\max(0,R_{o',h}^{k,net})}\tag{19}
 $$
 
-The all-attributable positive response is distributed by normalised monthly regional responses. Outlet weighting then redistributes city–sector shares within regional totals. These are allocations of simulated responses, not independent city experiments.
+ELRO distributes the positive response to the reduction of all attributable loads across regions in proportion to their monthly responses. Outlet weights then allocate each regional total among cities and sectors according to their river delivery pathways.
 
 [Examine the Pearl River results →](case_study.md)

@@ -11,8 +11,8 @@
 <h2>II &nbsp; The Pearl River Basin and its coastal ocean</h2>
 <div>
 <p>In the Pearl River application, ELRO connects a city-level multiregional input–output model, spatially resolved nutrient inventories, SWAT+ and the three-dimensional coastal model CMOMS.</p>
-<p>In 2018, agricultural production accounted for about 90% of attributable eutrophication and hypoxia. More than half of each impact was associated with final consumption outside agriculture.</p>
-<p>The economic reach of the estuary extended beyond its watershed. Removing the loads linked to consumption outside the basin gave positive responses of about 48% of baseline eutrophication and 65% of baseline hypoxia. These independent responses cannot be added as shares.</p>
-<p>Two persistent hotspots traced back to different production cities and river pathways, yet both were linked to demand in Guangzhou and Shenzhen.</p>
+<p>In 2018, agricultural production accounted for 89.3% of attributable eutrophication and 90.6% of attributable hypoxia. Final demand for goods and services outside agriculture drove more than half of each impact.</p>
+<p>The influence of consumption extended beyond the watershed. In the simulation that reduced nutrient loads linked to demand outside the basin by 99.9%, the positive responses reached 48.3% of baseline eutrophication and 65.2% of baseline hypoxia.</p>
+<p>The two persistent hotspots had distinct production sources and river pathways. Guangzhou and Shenzhen were major centres of final demand for both hotspots.</p>
 <a href="case_study/">Read the Pearl River results →</a>
 </div></div>
