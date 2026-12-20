@@ -30,7 +30,7 @@
 <p>ELRO enables coastal impacts to be traced continuously back to production sources and final consumption drivers. The framework can be applied to river basins and coastal seas worldwide by adapting each of its four systems to the region of interest.</p>
 <h2 id="transferring-elro-across-regions">Transferring ELRO across regions</h2>
 <p>Start with a coastal receptor and define the catchments that supply it. The economic boundary can extend beyond those catchments to include distant consumers. Select the regional accounts, release inventory, watershed model and coastal model for the study area. Preserve source identities, units and nutrient mass across the interfaces, and evaluate the models against regional observations.</p>
-<p>The Pearl River Basin and its adjacent coastal ocean provide the demonstration below. The regional settings and numerical results apply to that system in 2018.</p>
+<p>The 2018 application to the Pearl River Basin and its adjacent coastal waters illustrates how these four modules work together.</p>
 <p>ELRO follows nutrient releases through a river network to the coast. The <strong>nutrient chain</strong> retains the producing city and sector. The <strong>supply chain</strong> assigns the same releases to final demand while preserving the physical routing origin. Outlet totals agree in both accounts.</p>
 <figure id="figure-1">
 <button class="enlarge" aria-label="Enlarge Figure 1"><img src="../assets/publication/image1.png" loading="lazy" alt="Figure 1 | Process-based economy-land-river-ocean framework for coastal impact attribution. a, Global context of terrestrial net anthropogenic nitrogen inputs (NANI) and reported coastal hypoxia. The nitrogen background shows NANI in 2015 at a spatial resolution of 5 arc minutes (27). b, General framework linking final consumption and production to nutrient release, river transport and coastal ecological responses. c, Application to the Pearl River Basin and adjacent coastal ocean, coupling a city-level multiregional input-output model (MRIO), spatially resolved nutrient inventories, the Soil and Water Assessment Tool (SWAT) and the China Sea Multiscale Ocean Modeling System (CMOMS) to attribute eutrophication and hypoxia along nutrient pathways and supply chains."></button>
@@ -64,7 +64,7 @@ C=FLY\tag{6}
 <p>With species and month implicit, f gives release per million CNY and F is its diagonal matrix. C assigns embodied releases to demand. Source-specific spatial weights place releases in landscape units. Household and environment-and-ecology releases are excluded from economic allocation. Atmospheric deposition and other unresolved inputs remain in the baseline forcing.</p>
 <h2 id="river">River</h2>
 <p><strong>River transport.</strong> Route each nutrient form through the regional channel network. Tributary convergence, retention and flow partitioning determine how much reaches each estuarine outlet.</p>
-<p>SWAT+ (Revision 62.0.0) resolves land export and channel processes. Excluding three station units from 694 landscape unit–channel units leaves 691 routing nodes. For each species and month, inflow and outflow give a transmission fraction bounded by zero and one. Transmission is set to zero when inflow is non-positive. Matrix rows represent receptors i and columns represent sources j. E contains spatially assigned releases.</p>
+<p>SWAT+ (Revision 62.0.0) resolves land export and channel processes across 691 routing nodes. For each nutrient species and month, the ratio of outflow to inflow determines the transmission fraction, bounded between zero and one. Transmission is zero for non-positive inflow. Matrix rows represent receptors i and columns represent sources j. E contains spatially assigned releases.</p>
 <div class="arithmatex">\[
 \sigma_k=\frac{L_k^{out}}{L_k^{in}}\tag{7}
 \]</div>
@@ -115,7 +115,7 @@ C_i^k=\sum_m w_{i,r(i),m}^{NP}(\alpha)R_{r(i),m}^k\tag{18}
 <div class="arithmatex">\[
 \omega_{o,h}^{k}=\frac{\max(0,R_{o,h}^{k,net})}{\sum_{o'}\max(0,R_{o',h}^{k,net})}\tag{19}
 \]</div>
-<p>The all-attributable positive response is distributed by normalised monthly regional responses. Outlet weighting then redistributes city–sector shares within regional totals. These are allocations of simulated responses, not independent city experiments.</p>
+<p>ELRO distributes the positive response to the reduction of all attributable loads across regions in proportion to their monthly responses. Outlet weights then allocate each regional total among cities and sectors according to their river delivery pathways.</p>
 <p><a href="../case_study/">Examine the Pearl River results →</a></p></article>
 
 </main>

@@ -27,7 +27,7 @@
 
 
 <article><h1 id="interactive-tutorial">Interactive Tutorial</h1>
-<p>Explore a <strong>synthetic watershed</strong>. Change one input and all five steps update in your browser. The fixed reference uses the original notebook inputs. Values are in synthetic units throughout, separate from the Pearl River results.</p>
+<p>Explore a <strong>synthetic watershed</strong> with three regions, six producers and two river outlets. Adjust demand, nutrient release intensity or river transmission to follow the effects through all five steps. The notebook inputs define the baseline. All quantities use synthetic units.</p>
 <p class="legend"><span>Baseline</span><span>Current scenario</span> <a href="../framework/">Methods and notation →</a></p>
 
 <div class="steps"><button aria-pressed="true" data-step="0">01 Economy</button><button aria-pressed="false" data-step="1">02 Land</button><button aria-pressed="false" data-step="2">03 River</button><button aria-pressed="false" data-step="3">04 Ocean</button><button aria-pressed="false" data-step="4">05 Attribution</button></div>
@@ -36,7 +36,7 @@
 <section class="method">
 <h2 id="how-does-demand-change-production">How does demand change production?</h2>
 <p>Scale the three columns of Y independently. The 6 × 6 Leontief inverse L maps each six-entry column to induced production. I is the identity matrix and A contains technical coefficients. Sum across the three consumers to obtain x. Compare agriculture and industry within each region.</p>
-<p><strong>Exact matrix operation · Synthetic output units</strong></p>
+<p><strong>Leontief model · Exact matrix calculation</strong></p>
 <div class="arithmatex">\[
 x=(I-A)^{-1}Y=LY\tag{4}
 \]</div>
@@ -44,7 +44,7 @@ x=(I-A)^{-1}Y=LY\tag{4}
 <section class="method" hidden="hidden">
 <h2 id="which-producers-release-nutrients">Which producers release nutrients?</h2>
 <p>Change the release per unit output for each sector. In the study, D combines non-point and point releases (NPS and PS) for city r, sector i, species q and month m, in Gg N or Gg P. Intensity f is release per million CNY and F its diagonal matrix. Here the supplied intensities e give D = e ⊙ x. Each row of C partitions that direct release among consumers. Add across consumers to recover D without double counting.</p>
-<p><strong>Exact embodied release calculation · Single synthetic constituent, no separate inventory model</strong></p>
+<p><strong>Embodied nutrient releases · Exact calculation for one synthetic constituent</strong></p>
 <div class="arithmatex">\[
 D_{i,q,m}^{r}=NPS_{i,q,m}^{r}+PS_{i,q,m}^{r}\tag{1}
 \]</div>
@@ -58,7 +58,7 @@ C=FLY\tag{6}
 <section class="method" hidden="hidden">
 <h2 id="how-much-reaches-each-outlet">How much reaches each outlet?</h2>
 <p>Transmission σ applies at each non-outlet node. The first three producers feed T1, the next two enter T2 and Delta industry drains to O2. T1 sends its remainder to O1 and T2 to O2. The 2 × 6 outlet block of P acts on six releases E = D. Losses accumulate at producers and tributaries.</p>
-<p><strong>Exact synthetic network routing · Prescribed transmission replaces watershed simulation</strong></p>
+<p><strong>River routing · Exact calculation for a network with prescribed transmission</strong></p>
 <div class="arithmatex">\[
 \sigma_k=\frac{L_k^{out}}{L_k^{in}}\tag{7}
 \]</div>
@@ -71,13 +71,12 @@ L_{total}=P\cdot E\tag{9}
 </section>
 <section class="method" hidden="hidden">
 <h2 id="why-does-doubling-the-load-change-the-response-by-less-than-twofold">Why does doubling the load change the response by less than twofold?</h2>
-<p>Adjust upstream demand and inspect a cell. The study integrates chlorophyll excess and oxygen deficit over time and area. This example has no chlorophyll, oxygen, volume or time fields. It computes the generator’s saturating index for two outlet loads M and a fixed 2 × 8 synthetic matrix K.</p>
-<p><strong>Simplified illustration · Dimensionless response index, no CMOMS simulation</strong></p>
-<p>Teaching equation from the synthetic data generator</p>
+<p>Adjust upstream demand and select a coastal cell. The matrix K maps the two outlet loads M to eight cells. The denominator increases with total load, so doubling the load produces a smaller proportional increase in the response index.</p>
+<p><strong>Simplified numerical illustration · Dimensionless coastal response</strong></p>
 <div class="arithmatex">\[
 R_j=\frac{\sum_{o=1}^2 K_{oj}M_o}{1+0.2\sum_{o=1}^2 M_o},\quad j=0,\ldots,7
 \]</div>
-<p>The study instead uses these endpoint definitions.</p>
+<p>In the Pearl River application, ELRO integrates surface chlorophyll-a excess and bottom-water oxygen deficit over time and area.</p>
 <div class="arithmatex">\[
 B^{EU}(x,y)=\sum_t\max(Chl_{surf}(x,y,t)-\theta_{Chl},0)\,\Delta t\tag{11}
 \]</div>
@@ -91,15 +90,15 @@ B^k(\Gamma)=\sum_\Gamma B^k(x,y)\,dA,\quad k\in\{EU,HY\}\tag{13}
 </section>
 <section class="method" hidden="hidden">
 <h2 id="which-regional-removal-changes-the-response-most">Which regional removal changes the response most?</h2>
-<p>Switch between physical production and final demand. Each group is removed independently from the current scenario. The study compares endpoint k with and without group s, integrating positive differences over area. Here the same subtraction is applied to eight synthetic indices with equal weights. Complete removal in the tutorial differs from the study’s 99.9% reduction.</p>
-<p><strong>Exact subtraction · Simplified synthetic counterfactuals, no city–sector allocation</strong></p>
+<p>Switch between production and final demand. The tutorial removes each group in turn and integrates the positive response across eight equally weighted cells. In the Pearl River simulations, ELRO reduces the targeted load by 99.9% and weights each cell by its area.</p>
+<p><strong>Regional attribution · Exact response differences for synthetic scenarios</strong></p>
 <div class="arithmatex">\[
 \Delta B_s^k(x,y)=B_0^k(x,y)-B_s^k(x,y)\tag{14}
 \]</div>
 <div class="arithmatex">\[
 R_s^k(\Gamma)=\frac{\sum_\Gamma\max(\Delta B_s^k(x,y),0)\,dA}{B_0^k(\Gamma)}\times100\%\tag{15}
 \]</div>
-<p>Residual = all-source net response minus the sum of the three separate net responses. It records non-additivity and can have either sign. Negative cell differences are included in net totals. Percentages use the current unperturbed sum and are undefined at zero. The paper’s <a href="../framework/#attribution">monthly N–P allocations and hotspot weights</a> require additional data.</p>
+<p>The residual measures non-additivity. It equals the net response to removing all sources together minus the sum of the three individual net responses. Net responses include both increases and decreases. Each percentage uses the current total response as its denominator and is defined for positive totals. In the Pearl River application, <a href="../framework/#attribution">monthly nitrogen and phosphorus contributions and outlet weights</a> link regional responses to individual cities and sectors.</p>
 </section>
 <details id="reproduce">
 <summary>Reproduce locally</summary>
@@ -108,7 +107,7 @@ R_s^k(\Gamma)=\frac{\sum_\Gamma\max(\Delta B_s^k(x,y),0)\,dA}{B_0^k(\Gamma)}\tim
 conda activate elro
 jupyter lab tutorial/elro_tutorial.ipynb
 </code></pre>
-<p>The notebook reads precomputed synthetic baseline and producer-removal responses. The browser evaluates the same function with the recovered K matrix, including new consumer-removal scenarios. The original data are in <code>tutorial/data/</code>.</p>
+<p>The notebook reads precomputed responses for the baseline and producer removals. The browser uses the same response function and matrix K to evaluate changes in production and final demand. The input files are in <code>tutorial/data/</code>.</p>
 </details></article>
 
 </main>
