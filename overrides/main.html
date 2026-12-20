@@ -1,0 +1,49 @@
+{% set review = config.extra.review %}
+{% macro resources() %}
+<a href="{{ 'source_data/'|url }}">Data &amp; Code</a>
+<a href="{{ config.extra.github }}">GitHub ↗</a>
+<a href="{{ config.extra.zenodo }}">Zenodo ↗</a>
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ 'A process-based transferable economy-land-river-ocean framework' if page and page.is_homepage else page.title if page else 'Page unavailable' }} · ELRO</title>
+<meta name="description" content="{{ config.site_description }}">
+{% if review %}<meta name="robots" content="noindex,nofollow">{% endif %}
+<link rel="icon" href="{{ 'assets/elro/elro-symbol.svg'|url }}">
+<link rel="stylesheet" href="{{ 'stylesheets/science.css'|url }}?v=29">
+{% if page and page.url in ['framework/', 'tutorial/'] %}
+<script src="{{ 'javascripts/mathjax.js'|url }}"></script>
+<script defer src="{{ 'review/mathjax/tex-mml-chtml.js'|url if review else 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js' }}"></script>
+{% endif %}
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="{{ '.'|url }}">ELRO</a>
+<div class="primary">{% for link in nav if link.url != 'source_data/' %}<a href="{{ link.url|url }}" {% if link.active %}aria-current="page"{% endif %}><i>0{{ loop.index }}</i>{{ link.title }}</a>{% endfor %}</div>
+<div class="links">{{ resources() }}</div></nav></header>
+<main class="wrap">
+{% if page %}
+{% if page.is_homepage %}
+<div class="lead">
+<div><p class="label">For river basins and coastal seas worldwide</p><h1>A process-based transferable <br>economy-land-river-ocean framework</h1>
+<p class="dek">ELRO enables coastal impacts to be traced continuously back to production sources and final consumption drivers.</p></div>
+<div class="actions"><a href="framework/">Explore the framework →</a><a href="tutorial/">Interactive tutorial →</a></div></div>
+<div class="film" id="film"><video playsinline muted loop preload="none" poster="assets/publication/poster.jpg?v=5" aria-label="The modular ELRO framework and an example tracing Pearl River coastal hotspots to production and final demand." data-src="assets/publication/ELRO.mp4?v=5"></video>
+<div class="transport"><button id="play">Play</button><button id="restart">Replay</button><input type="range" id="time" min="0" max="36" step=".1" value="0" aria-label="Film position"><span>00:36</span><button id="expand">Full screen</button></div></div>
+<div class="chapters" aria-label="Film chapters">
+<div><strong>I &nbsp; Framework</strong><button data-at="0">Economy</button><button data-at="4.2">Land</button><button data-at="8">River</button><button data-at="11.9">Ocean</button><button data-at="12.7">Eutrophication</button><button data-at="17.7">Hypoxia</button></div>
+<div><strong>II &nbsp; Pearl River</strong><button data-at="22">Pathways</button><button data-at="26.3">Hotspots</button><button data-at="30.8">Attribution</button></div>
+</div>
+{% endif %}
+<article>{{ page.content }}</article>
+{% else %}<h1>Page unavailable</h1><a href="{{ '.'|url }}">Return to Overview</a>{% endif %}
+</main>
+<footer><div class="wrap"><span>ELRO · Economy, land, river and ocean</span><div class="links">{{ resources() }}</div></div></footer>
+<dialog id="viewer"><div><button id="zoom">Zoom in</button><button id="close">Close ×</button></div><section><img alt=""></section></dialog>
+<script src="{{ 'javascripts/reader.js'|url }}?v=28.2"></script>
+{% if page and page.url=='tutorial/' %}
+{% for script in ['basin','model','lab'] %}<script src="{{ ('javascripts/'+script+'.js')|url }}?v=26.2"></script>{% endfor %}
+{% endif %}
+</body></html>

@@ -1,25 +1,27 @@
-site_name: ELRO — Economy–Land–River–Ocean
-site_description: Source-to-sea nutrient attribution framework
+site_name: ELRO
+site_description: A process-based transferable economy-land-river-ocean framework for tracing coastal impacts to production sources and final consumption drivers across regions worldwide.
+site_url: https://agustina678.github.io/elro-framework/
 theme:
   name: material
-  logo: assets/elro/elro-symbol.svg
+  custom_dir: overrides
   font: false
+plugins: []
 nav:
   - Overview: index.md
   - Framework: framework.md
-  - Tutorial: tutorial.md
-  - PRB Case Study: case_study.md
-  - Source Data: source_data.md
+  - Results: case_study.md
+  - Interactive Tutorial: tutorial.md
+  - Data & Code: source_data.md
 markdown_extensions:
   - tables
+  - md_in_html
+  - fenced_code
+  - toc
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.snippets:
       base_path: docs
-extra_css:
-  - stylesheets/elro-visuals.css
-  - stylesheets/site.css
-extra_javascript:
-  - javascripts/mathjax.js
-  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
-  - javascripts/elro-visuals.js
+extra:
+  review: false
+  github: https://github.com/agustina678/elro-framework
+  zenodo: https://doi.org/10.5281/zenodo.24914486
